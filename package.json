@@ -1,0 +1,51 @@
+{
+  "name": "gql-loader",
+  "version": "0.1.0",
+  "description": "GraphQL document loader with esbuild and Vite plugins",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeonyew/gql-loader.git"
+  },
+  "main": "./dist/gql-loader.js",
+  "types": "./dist/gql-loader.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/gql-loader.d.ts",
+      "default": "./dist/gql-loader.js"
+    },
+    "./esbuild": {
+      "types": "./dist/esbuild-gql-loader.d.ts",
+      "default": "./dist/esbuild-gql-loader.js"
+    },
+    "./vite": {
+      "types": "./dist/vite-plugin-gql-loader.d.ts",
+      "default": "./dist/vite-plugin-gql-loader.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --target ES2022 --module ESNext --moduleResolution Bundler --types node --strict --declaration --noEmitOnError --rootDir src --outDir dist src/gql-loader.ts src/esbuild-gql-loader.ts src/vite-plugin-gql-loader.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "graphql": "^16.13.2",
+    "graphql-tag": "^2.12.7"
+  },
+  "peerDependencies": {
+    "esbuild": ">=0.24.0 <1"
+  },
+  "peerDependenciesMeta": {
+    "esbuild": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "esbuild": "^0.27.7",
+    "typescript": "^5.9.2"
+  }
+}
